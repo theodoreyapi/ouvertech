@@ -22,6 +22,8 @@
             font-family: Arial, sans-serif;
             /* Or any preferred font */
             color: var(--dark-text);
+            overflow-x: hidden;
+            /* Prevents horizontal scroll from animations */
         }
 
         /* Header Styles */
@@ -289,12 +291,14 @@
             /* Adjust as needed for logo size */
             opacity: 0.7;
             /* Slightly faded as in the example */
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+            filter: grayscale(100%);
         }
 
         .partner-logo:hover {
             opacity: 1;
             /* Full opacity on hover */
+            filter: grayscale(0%);
         }
 
         /* Key Figures Section Styles */
@@ -626,6 +630,44 @@
             border-color: #495057 !important;
             /* Darker border color for contrast on dark background */
         }
+
+
+        /* New CSS for Animations */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom delays for staggered animations */
+        .animate-delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .animate-delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .animate-delay-3 {
+            transition-delay: 0.6s;
+        }
     </style>
 </head>
 
@@ -633,18 +675,20 @@
 
     @include('header')
 
-    <section class="hero-section text-center py-5">
+    <section class="hero-section text-center py-5 animate-on-scroll">
         <div class="container container-xxl">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <h1 class="display-4 hero-title mb-4">Bienvenue chez Ouvertech, <br> votre partenaire digital.</h1>
-                    <p class="lead hero-subtitle mb-5">
+                    <h1 class="display-4 hero-title mb-4 animate-on-scroll animate-delay-1">Bienvenue chez Ouvertech,
+                        <br> votre partenaire digital.</h1>
+                    <p class="lead hero-subtitle mb-5 animate-on-scroll animate-delay-2">
                         Nous sommes spécialisés dans la transformation digitale et l'innovation technologique.
                         Découvrez comment nos solutions peuvent propulser votre entreprise vers l'avenir.
                     </p>
-                    <div class="d-flex justify-content-center gap-3">
+                    <div class="d-flex justify-content-center gap-3 animate-on-scroll animate-delay-3">
                         <a class="btn btn-primary hero-btn-primary px-4 py-2" href="#nous-sommes">En savoir plus</a>
-                        <button class="btn btn-outline-secondary hero-btn-secondary px-4 py-2">Contact</button>
+                        <a href="{{ url('contact') }}"
+                            class="btn btn-outline-secondary hero-btn-secondary px-4 py-2">Contact</a>
                     </div>
                 </div>
             </div>
@@ -654,31 +698,10 @@
     <section class="image-gallery py-5">
         <div class="container-fluid container-xxl">
             <div class="row g-3">
-                <div class="col-12 col-md-12 col-lg-12">
+                <div class="col-12 col-md-12 col-lg-12 animate-on-scroll">
                     <img style="height: auto" src="{{ URL::asset('accueil.png') }}" class="img-fluid rounded"
                         alt="Person on couch with phone">
                 </div>
-                {{-- <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image2.jpg" class="img-fluid rounded" alt="Person working on laptop">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image3.jpg" class="img-fluid rounded" alt="Two women laughing">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image4.jpg" class="img-fluid rounded" alt="Woman smiling in office">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image5.jpg" class="img-fluid rounded" alt="Sneakers on floor">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image6.jpg" class="img-fluid rounded" alt="Man at desk with laptop">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image7.jpg" class="img-fluid rounded" alt="Two women talking on couch">
-                </div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <img src="images/image8.jpg" class="img-fluid rounded" alt="Two women talking">
-                </div> --}}
             </div>
         </div>
     </section>
@@ -686,7 +709,7 @@
     <section class="innovation-section py-5" id="nous-sommes">
         <div class="container container-xxl">
             <div class="row justify-content-center">
-                <div class="col-lg-12">
+                <div class="col-lg-12 animate-on-scroll">
                     <span class="section-label text-uppercase fw-bold text-secondary mb-2 d-block">Qui
                         sommes-nous</span>
                     <h2 class="display-5 section-title mb-3">Votre partenaire<br>technologique</h2>
@@ -709,9 +732,8 @@
                     </p>
                     </p>
                     <div class="d-flex gap-3">
-                        {{-- <button class="btn btn-primary innovation-btn-primary px-4 py-2">En savoir plus</button> --}}
-                        <button
-                            class="btn btn-outline-secondary innovation-btn-secondary px-4 py-2">Contactez-nous</button>
+                        <a href="{{ url('contact') }}"
+                            class="btn btn-outline-secondary innovation-btn-secondary px-4 py-2">Contactez-nous</a>
                     </div>
                 </div>
             </div>
@@ -720,7 +742,7 @@
 
     <section class="team-section py-5" id="equipes">
         <div class="container container-xxl">
-            <div class="row text-center mb-5">
+            <div class="row text-center mb-5 animate-on-scroll">
                 <div class="col-12">
                     <span class="section-label text-uppercase fw-bold text-secondary mb-2 d-block">Équipe</span>
                     <h2 class="display-5 section-title">Notre Équipe</h2>
@@ -729,9 +751,10 @@
             </div>
 
             <div class="row g-4 justify-content-center">
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 animate-on-scroll">
                     <div class="team-member text-center">
-                        <img src="{{ URL('equipes.png') }}" class="img-fluid rounded-circle mb-3" alt="Ibrahim CAMARA">
+                        <img src="{{ URL('photo-ib.jpeg') }}" class="img-fluid rounded-circle mb-3"
+                            alt="Ibrahim CAMARA">
                         <h4 class="member-name mb-1">Ibrahim CAMARA</h4>
                         <p class="member-title text-secondary">Directeur de la transformation et de la stratégie</p>
                         <p class="member-description small text-muted px-3">
@@ -740,15 +763,13 @@
                         <div class="social-icons mb-3">
                             <a href="https://www.linkedin.com/in/ibrahim-camara-45b8b612a/" target="_blank"
                                 class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
-                            {{-- <a href="#" class="text-dark me-2"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-dark"><i class="fas fa-globe"></i></a> --}}
                         </div>
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 animate-on-scroll animate-delay-1">
                     <div class="team-member text-center">
-                        <img src="{{ URL('equipes.png') }}" class="img-fluid rounded-circle mb-3"
+                        <img src="{{ URL('photo-ibe.jpeg') }}" class="img-fluid rounded-circle mb-3"
                             alt="Mariam DOUMBOUYA">
                         <h4 class="member-name mb-1">Mariam DOUMBOUYA</h4>
                         <p class="member-title text-secondary">Directrice du pôle gestions des entreprises</p>
@@ -759,8 +780,6 @@
                         <div class="social-icons mb-3">
                             <a href="https://www.linkedin.com/in/mariam-shana-doumbouya-6a3b471b5/" target="_blank"
                                 class="text-dark me-2"><i class="fab fa-linkedin"></i></a>
-                            {{-- <a href="#" class="text-dark me-2"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-dark"><i class="fas fa-globe"></i></a> --}}
                         </div>
                     </div>
                 </div>
@@ -768,120 +787,102 @@
         </div>
     </section>
 
-    <section class="recruitment-section text-center py-5">
-        <div class="container container-xxl">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h2 class="display-5 recruitment-title mb-3">Nous recrutons !</h2>
-                    <p class="lead recruitment-subtitle mb-4">Rejoignez notre équipe dynamique et innovante.</p>
-                    <a href="{{ url('carriere') }}" class="btn btn-primary recruitment-btn px-4 py-2">Postuler</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="partners-section py-5">
         <div class="container container-xxl">
-            <div class="row justify-content-center text-center">
+            <div class="row justify-content-center text-center animate-on-scroll">
                 <h2 class="display-5 recruitment-title mb-3">Nos clients</h2>
             </div>
-            {{-- <div class="row justify-content-center text-center">
-                <p class="lead partners-intro mb-5"><strong>Stratégie et transformation digital</strong></p>
-            </div> --}}
             <div class="row align-items-center justify-content-center g-4">
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
                     <img src="{{ URL::asset('digitale/canada.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
                     <img src="{{ URL::asset('digitale/credit-agricole.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
-                    <img src="{{ URL::asset('digitale/idemia.jpg') }}" class="img-fluid partner-logo"
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
+                    <img src="{{ URL::asset('digitale/idemia.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-3">
                     <img src="{{ URL::asset('digitale/klesia.png') }}" class="img-fluid partner-logo" alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
-                    <img src="{{ URL::asset('digitale/orange.jpg') }}" class="img-fluid partner-logo"
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
+                    <img src="{{ URL::asset('digitale/orange.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
                     <img src="{{ URL::asset('digitale/oreal.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
                     <img src="{{ URL::asset('digitale/scam.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-3">
                     <img src="{{ URL::asset('digitale/sg.png') }}" class="img-fluid partner-logo" alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
-                    <img src="{{ URL::asset('digitale/vallourec.jpg') }}" class="img-fluid partner-logo"
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
+                    <img src="{{ URL::asset('digitale/vallourec.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
-                    <img src="{{ URL::asset('digitale/vinci.jpg') }}" class="img-fluid partner-logo"
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
+                    <img src="{{ URL::asset('digitale/vinci.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
                     <img src="{{ URL::asset('digitale/suez.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-3">
                     <img src="{{ URL::asset('digitale/total.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
             </div>
             <br>
-            {{-- <div class="row justify-content-center text-center">
-                <p class="lead partners-intro mb-5"><strong>Gestion des entreprises</strong></p>
-            </div> --}}
             <div class="row align-items-center justify-content-center g-4">
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
                     <img src="{{ URL::asset('gestion/afig.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
                     <img src="{{ URL::asset('gestion/clarins.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
                     <img src="{{ URL::asset('gestion/dron.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-3">
                     <img src="{{ URL::asset('gestion/first.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
                     <img src="{{ URL::asset('gestion/inpi.png') }}" class="img-fluid partner-logo"
                         alt="Webflow Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
                     <img src="{{ URL::asset('gestion/kpmg.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
                     <img src="{{ URL::asset('gestion/mazars.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-3">
                     <img src="{{ URL::asset('gestion/pambrun.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
-                    <img src="{{ URL::asset('gestion/sunu.jpg') }}" class="img-fluid partner-logo"
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll">
+                    <img src="{{ URL::asset('gestion/sunu.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-1">
                     <img src="{{ URL::asset('gestion/tresor.png') }}" class="img-fluid partner-logo"
                         alt="Relume Logo">
                 </div>
-                <div class="col-6 col-md-4 col-lg-2 text-center">
+                <div class="col-6 col-md-4 col-lg-2 text-center animate-on-scroll animate-delay-2">
                     <img src="{{ URL::asset('gestion/uba.png') }}" class="img-fluid partner-logo" alt="Relume Logo">
                 </div>
             </div>
@@ -891,29 +892,29 @@
     <section class="key-figures-section py-5" id="chiffres">
         <div class="container container-xxl">
             <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="col-lg-6 mb-4 mb-lg-0 animate-on-scroll">
                     <img src="{{ URL::asset('chiffres.png') }}" class="img-fluid rounded" alt="Meeting discussion">
                 </div>
                 <div class="col-lg-6">
-                    <h2 class="display-5 key-figures-title mb-4">
+                    <h2 class="display-5 key-figures-title mb-4 animate-on-scroll animate-delay-1">
                         Découvrez nos chiffres clés <br>qui témoignent de notre succès chez Ouvertech.
                     </h2>
-                    <p class="lead key-figures-description mb-5">
+                    <p class="lead key-figures-description mb-5 animate-on-scroll animate-delay-2">
                         Chez Ouvertech, nous avons transformé des centaines d'entreprises grâce à nos solutions
                         innovantes.
                         Nos résultats parlent d'eux-mêmes et illustrent notre engagement envers l'excellence.
                     </p>
                     <div class="row">
-                        <div class="col-sm-6 mb-4 mb-sm-0">
+                        <div class="col-sm-6 mb-4 mb-sm-0 animate-on-scroll animate-delay-3">
                             <h3 class="key-figure-number display-4 fw-bold mb-1">95%</h3>
                             <p class="key-figure-text text-muted">Taux de satisfaction client exceptionnel.</p>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 animate-on-scroll animate-delay-4">
                             <h3 class="key-figure-number display-4 fw-bold mb-1">120</h3>
                             <p class="key-figure-text text-muted">Projets réalisés avec succès dans divers secteurs.
                             </p>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 animate-on-scroll animate-delay-5">
                             <h3 class="key-figure-number display-4 fw-bold mb-1">+150</h3>
                             <p class="key-figure-text text-muted">Personnes formées.
                             </p>
@@ -926,7 +927,7 @@
 
     <section class="training-section py-5">
         <div class="container container-xxl">
-            <div class="row text-center mb-5">
+            <div class="row text-center mb-5 animate-on-scroll">
                 <div class="col-lg-8 mx-auto">
                     <h2 class="display-5 training-title mb-4">
                         Découvrez nos formations et certifications pour booster vos compétences professionnelles.
@@ -935,7 +936,7 @@
             </div>
 
             <div class="row g-4">
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll">
                     <div class="training-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-users-cog training-icon"></i>
@@ -945,12 +946,12 @@
                         <p class="card-text text-muted mb-4">
                             Nos programmes sont conçus pour vous préparer aux défis de demain.
                         </p>
-                        <a href="#" class="learn-more-link">En savoir plus <i
+                        <a href="{{ url('contact') }}" class="learn-more-link">En savoir plus <i
                                 class="fas fa-chevron-right ms-1"></i></a>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll animate-delay-1">
                     <div class="training-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-award training-icon"></i>
@@ -960,12 +961,12 @@
                         <p class="card-text text-muted mb-4">
                             Obtenez des certifications qui vous ouvriront des portes dans votre carrière.
                         </p>
-                        <a href="#" class="learn-more-link">Inscription <i
+                        <a href="{{ url('contact') }}" class="learn-more-link">En savoir plus <i
                                 class="fas fa-chevron-right ms-1"></i></a>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll animate-delay-2">
                     <div class="training-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-cloud training-icon"></i>
@@ -975,7 +976,7 @@
                         <p class="card-text text-muted mb-4">
                             Développez vos compétences dans des domaines en forte demande sur le marché.
                         </p>
-                        <a href="#" class="learn-more-link">Explorer <i
+                        <a href="{{ url('contact') }}" class="learn-more-link">En savoir plus <i
                                 class="fas fa-chevron-right ms-1"></i></a>
                     </div>
                 </div>
@@ -985,52 +986,95 @@
 
     <section class="expertise-section py-5">
         <div class="container container-xxl">
-            <div class="row text-center mb-5">
+            <div class="row text-center mb-5 animate-on-scroll">
                 <div class="col-lg-8 mx-auto">
                     <span class="section-label text-uppercase fw-bold text-secondary mb-2 d-block">Expertise</span>
                     <h2 class="display-5 expertise-title mb-4">
-                        Découvrez nos expertises en<br>technologies avancées
+                        Découvrez nos expertises en<br>technologies avancées et gestion d'entreprise.
                     </h2>
                     <p class="lead expertise-description">
-                        Chez Ouvertech, nous offrons une gamme complète d'expertises dans le domaine de l'IT.
-                        Notre équipe est dédiée à vous fournir des solutions innovantes et adaptées à vos besoins.
+                        Chez Ouvertech, nous combinons innovation technologique et expertise en gestion pour vous offrir
+                        des solutions complètes,
+                        durables et adaptées à vos enjeux stratégiques.
                     </p>
                 </div>
             </div>
 
             <div class="row g-4">
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll">
                     <div class="expertise-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-cloud training-icon"></i>
                         </div>
                         <h4 class="card-title mb-2">Solutions Cloud et<br>Intelligence Artificielle</h4>
                         <p class="card-text text-muted">
-                            Nous concevons des solutions cloud robustes et sécurisées.
+                            Déploiement d’infrastructures cloud sécurisées, intégration d’IA pour l’automatisation et
+                            l’optimisation de vos processus métiers.
                         </p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll animate-delay-1">
                     <div class="expertise-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-chart-line training-icon"></i>
                         </div>
                         <h4 class="card-title mb-2">Audit et Conseil en<br>Transformation Digitale</h4>
                         <p class="card-text text-muted">
-                            Nous vous aidons à naviguer dans la transformation digitale.
+                            Analyse de votre organisation, accompagnement stratégique et mise en place de solutions
+                            adaptées pour réussir votre transition numérique.
                         </p>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 animate-on-scroll animate-delay-2">
                     <div class="expertise-card text-center p-4">
                         <div class="icon-wrapper mb-3">
                             <i class="fas fa-laptop-code training-icon"></i>
                         </div>
                         <h4 class="card-title mb-2">Développement Web et<br>Applications Personnalisées</h4>
                         <p class="card-text text-muted">
-                            Nous développons des applications sur mesure pour votre entreprise.
+                            Conception et développement de sites web, plateformes et applications sur mesure pour
+                            renforcer votre performance digitale.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="expertise-card text-center p-4">
+                        <div class="icon-wrapper mb-3">
+                            <i class="fas fa-balance-scale training-icon"></i>
+                        </div>
+                        <h4 class="card-title mb-2">Juridique</h4>
+                        <p class="card-text text-muted">
+                            Accompagnement légal pour sécuriser vos activités, protéger vos contrats, et assurer la
+                            conformité réglementaire de vos projets.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 animate-on-scroll animate-delay-1">
+                    <div class="expertise-card text-center p-4">
+                        <div class="icon-wrapper mb-3">
+                            <i class="fas fa-piggy-bank training-icon"></i>
+                        </div>
+                        <h4 class="card-title mb-2">Optimisation fiscale</h4>
+                        <p class="card-text text-muted">
+                            Stratégies fiscales efficaces pour réduire vos charges, maximiser vos bénéfices et garantir
+                            la conformité légale.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 animate-on-scroll animate-delay-2">
+                    <div class="expertise-card text-center p-4">
+                        <div class="icon-wrapper mb-3">
+                            <i class="fas fa-calculator training-icon"></i>
+                        </div>
+                        <h4 class="card-title mb-2">Comptabilité</h4>
+                        <p class="card-text text-muted">
+                            Gestion comptable complète et fiable, incluant le suivi des finances, la production de
+                            bilans et la conformité aux normes.
                         </p>
                     </div>
                 </div>
@@ -1041,7 +1085,7 @@
     <section class="contact-section text-white py-5"
         style="background-image: url('contacts.png'); background-size: cover; background-position: center;">
         <div class="container container-xxl">
-            <div class="row justify-content-start">
+            <div class="row justify-content-start animate-on-scroll">
                 <div class="col-lg-6 col-md-8">
                     <h2 class="display-5 contact-title mb-4">Veuillez nous contacter pour plus d’information sur nos
                         prestations</h2>
@@ -1049,7 +1093,6 @@
                         Notre équipe est prête à répondre à toutes vos questions et à vous accompagner dans vos projets.
                     </p>
                     <div class="d-flex gap-3">
-                        {{-- <button class="btn btn-primary contact-btn-primary px-4 py-2">Demandez</button> --}}
                         <a class="btn btn-outline-light contact-btn-secondary px-4 py-2"
                             href="{{ url('contact') }}">Contactez-nous</a>
                     </div>
@@ -1058,9 +1101,21 @@
         </div>
     </section>
 
+    <section class="recruitment-section text-center py-5">
+        <div class="container container-xxl">
+            <div class="row justify-content-center animate-on-scroll">
+                <div class="col-lg-8">
+                    <h2 class="display-5 recruitment-title mb-3">Nous recrutons !</h2>
+                    <p class="lead recruitment-subtitle mb-4">Rejoignez notre équipe dynamique et innovante.</p>
+                    <a href="{{ url('carriere') }}" class="btn btn-primary recruitment-btn px-4 py-2">Postuler</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="newsletter-section py-5">
         <div class="container container-xxl">
-            <div class="row align-items-center">
+            <div class="row align-items-center animate-on-scroll">
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <h3 class="newsletter-title mb-2">Abonnez-vous à notre newsletter</h3>
                     <p class="newsletter-description text-muted">Restez informé des dernières nouveautés et offres
@@ -1087,6 +1142,24 @@
     @include('footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // JavaScript for scroll-triggered animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.2
+            }); // Trigger when 20% of the element is visible
+
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
 </body>
 
 </html>

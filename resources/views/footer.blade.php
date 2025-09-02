@@ -60,8 +60,8 @@
                             height="50"></span>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
-                    <p class="copyright-text mb-0">&copy; 2025 <a href="https://www.aptiotech.com"
-                            target="_blank">AptioTech</a>. Tous droits réservés.</p>
+                    <p class="copyright-text mb-0">&copy; {{ date('Y') }} <a href="#">Ouvertech</a>. Tous droits réservés.
+                        Par <a href="https://www.aptiotech.com" target="_blank">AptioTech</a>.</p>
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
- <header class="navbar navbar-expand-lg bg-light custom-navbar py-3">
+ <header class="navbar navbar-expand-lg bg-light custom-navbar py-3 sticky-top">
      <div class="container-fluid container-xxl">
          <a class="navbar-brand logo-text" href="#"><img src="{{ URL::asset('logo.png') }}" alt=""
                  height="50"></a>
